@@ -177,6 +177,8 @@ The template includes a comprehensive database schema designed for enterprise sy
 
 ## 🚀 Quick Start Guide
 
+> 📖 **Local Windows Hosting:** For hosting the backend (.NET 8 Web API) and frontend (Flutter Web) locally using **IIS** and **AMPPS (MySQL)**, refer to the complete step-by-step guide: [**docs/LOCAL_IIS_AMPPS_SETUP_GUIDE.md**](file:///e:/MySourceCodes/AntiGravity_Projects/WebAPIs/antigravity-enterprise/docs/LOCAL_IIS_AMPPS_SETUP_GUIDE.md).
+
 ### Prerequisites
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [MySQL 8.0+](https://dev.mysql.com/downloads/) OR [Microsoft SQL Server 2019+](https://www.microsoft.com/en-us/sql-server/)

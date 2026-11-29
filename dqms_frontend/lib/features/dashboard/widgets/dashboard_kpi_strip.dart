@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:dqms_frontend/core/theme/app_colors.dart';
-import 'package:dqms_frontend/core/widgets/dqms_3d_card.dart';
+import 'package:dqms_frontend/core/widgets/dqms_kpi_card.dart';
 import 'package:dqms_frontend/features/dashboard/providers/dashboard_provider.dart';
 
 /// ============================================================================
 /// DASHBOARD KPI STRIP — ASYMMETRIC COMMAND CENTER METRIC BAR
-/// High-density operational metric cards built with dark command center aesthetics
+/// High-density operational metric cards built with Obsidian Neon-Rim Telemetry aesthetics
 /// ============================================================================
 class DashboardKpiStrip extends StatelessWidget {
   final DashboardState state;
@@ -162,7 +162,7 @@ class DashboardKpiStrip extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: 220,
+                  width: 240,
                   child: _buildPrimaryCard(
                     'WAITING CUSTOMERS',
                     '${state.waitingCustomers}',
@@ -174,7 +174,7 @@ class DashboardKpiStrip extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 220,
+                  width: 240,
                   child: _buildPrimaryCard(
                     'CURRENTLY SERVING',
                     '${state.currentlyServing}',
@@ -186,7 +186,7 @@ class DashboardKpiStrip extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 220,
+                  width: 240,
                   child: _buildAlertCard(
                     'SLA BREACHES TODAY',
                     '${state.slaBreachesToday}',
@@ -197,7 +197,7 @@ class DashboardKpiStrip extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 260,
+                  width: 270,
                   child: _buildDualMetricCard(
                     'AVG WAIT TIME',
                     '${state.avgWaitTimeMins}m',
@@ -209,7 +209,7 @@ class DashboardKpiStrip extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 220,
+                  width: 240,
                   child: _buildPrimaryCard(
                     'COMPLETED TODAY',
                     '${state.completedToday}',
@@ -227,7 +227,7 @@ class DashboardKpiStrip extends StatelessWidget {
     );
   }
 
-  /// Single Primary Operational Card (3D Sci-Fi Glass Panel)
+  /// Single Primary Operational Card (Obsidian Neon-Rim Telemetry Card)
   Widget _buildPrimaryCard(
     String label,
     String value,
@@ -236,134 +236,19 @@ class DashboardKpiStrip extends StatelessWidget {
     Color color,
     String subtitle,
   ) {
-    return Dqms3dCard(
+    return DqmsKpiCard(
+      title: label,
+      value: value,
+      icon: icon,
       accentColor: color,
-      isScifiGlass: true,
-      showCornerBrackets: true,
-      enableTilt: true,
+      badgeLabel: subtext,
+      subtitle: subtitle,
+      sparklineValues: const [12, 16, 14, 19, 17, 22, 24],
       isCompact: true,
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Top Neon Glow Stroke
-          Container(
-            height: 2,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  color,
-                  color.withValues(alpha: 0.35),
-                  Colors.transparent,
-                ],
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, color: color, size: 16),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        label,
-                        style: const TextStyle(
-                          color: AppColors.textSubtle,
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Container(
-                      width: 5,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: color.withValues(alpha: 0.8),
-                            blurRadius: 4,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        child: Text(
-                          value,
-                          key: ValueKey<String>(value),
-                          style: const TextStyle(
-                            color: AppColors.textMain,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -0.5,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 1.5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: color.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(
-                            color: color.withValues(alpha: 0.35),
-                          ),
-                        ),
-                        child: Text(
-                          subtext,
-                          style: TextStyle(
-                            color: color,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 
-  /// Alert / Incident Card (3D Sci-Fi Glass Panel)
+  /// Alert / Incident Card (Obsidian Neon-Rim Telemetry Card)
   Widget _buildAlertCard(
     String label,
     String value,
@@ -371,116 +256,20 @@ class DashboardKpiStrip extends StatelessWidget {
     IconData icon,
     Color color,
   ) {
-    return Dqms3dCard(
+    return DqmsKpiCard(
+      title: label,
+      value: value,
+      icon: icon,
       accentColor: color,
-      isScifiGlass: true,
-      showCornerBrackets: true,
-      enableTilt: true,
+      badgeLabel: subtext,
+      badgeIcon: Icons.warning_amber_rounded,
+      subtitle: 'Target SLA: 0 Breaches',
+      sparklineValues: const [2, 1, 3, 2, 4, 3, 5],
       isCompact: true,
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            height: 2,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  color,
-                  color.withValues(alpha: 0.4),
-                  Colors.transparent,
-                ],
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, color: color, size: 16),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        label,
-                        style: TextStyle(
-                          color: color,
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: color.withValues(alpha: 0.8),
-                            blurRadius: 5,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        child: Text(
-                          value,
-                          key: ValueKey<String>(value),
-                          style: TextStyle(
-                            color: color,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -0.5,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        subtext,
-                        style: const TextStyle(
-                          color: AppColors.textMuted,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 3),
-                const Text(
-                  'Target SLA: 0 Breaches',
-                  style: TextStyle(color: AppColors.textSubtle, fontSize: 9.5),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 
-  /// Dual Metric Card (Wait + Service Time side-by-side with 3D Sci-Fi Glass)
+  /// Dual Metric Card (Wait + Service Time side-by-side in Obsidian Neon-Rim Frame)
   Widget _buildDualMetricCard(
     String label1,
     String val1,
@@ -489,122 +278,185 @@ class DashboardKpiStrip extends StatelessWidget {
     IconData icon,
     Color color,
   ) {
-    return Dqms3dCard(
-      accentColor: color,
-      isScifiGlass: true,
-      showCornerBrackets: true,
-      enableTilt: true,
-      isCompact: true,
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            height: 2,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  color,
-                  color.withValues(alpha: 0.35),
-                  Colors.transparent,
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF0C111B),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.borderSubtle.withValues(alpha: 0.85),
+          width: 1.0,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x55000000),
+            blurRadius: 16,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(15),
+        child: Stack(
+          children: [
+            Positioned(
+              right: -28,
+              bottom: -28,
+              child: IgnorePointer(
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        color.withValues(alpha: 0.09),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 24,
+              right: 24,
+              child: Container(
+                height: 2.0,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.transparent,
+                      color.withValues(alpha: 0.85),
+                      Colors.transparent,
+                    ],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.45),
+                      blurRadius: 8,
+                      spreadRadius: 0.5,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: color.withValues(alpha: 0.32),
+                            width: 1.0,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: color.withValues(alpha: 0.18),
+                              blurRadius: 10,
+                            ),
+                          ],
+                        ),
+                        child: Icon(icon, color: color, size: 17),
+                      ),
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Text(
+                          'HANDLING TAT PERFORMANCE',
+                          style: TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1.0,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 280),
+                              child: Text(
+                                val1,
+                                key: ValueKey<String>(val1),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.6,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
+                            Text(
+                              label1,
+                              style: const TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        height: 28,
+                        width: 1,
+                        color: AppColors.borderSubtle,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 280),
+                              child: Text(
+                                val2,
+                                key: ValueKey<String>(val2),
+                                style: const TextStyle(
+                                  color: AppColors.statusActive,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.6,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
+                            Text(
+                              label2,
+                              style: const TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, color: color, size: 16),
-                    const SizedBox(width: 6),
-                    const Expanded(
-                      child: Text(
-                        'HANDLING TAT PERFORMANCE',
-                        style: TextStyle(
-                          color: AppColors.textSubtle,
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            child: Text(
-                              val1,
-                              key: ValueKey<String>(val1),
-                              style: const TextStyle(
-                                color: AppColors.textMain,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            label1,
-                            style: const TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      height: 24,
-                      width: 1,
-                      color: AppColors.borderSubtle,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 300),
-                            child: Text(
-                              val2,
-                              key: ValueKey<String>(val2),
-                              style: const TextStyle(
-                                color: AppColors.statusActive,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            label2,
-                            style: const TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -619,11 +471,11 @@ class DashboardKpiStrip extends StatelessWidget {
           5,
           (i) => Expanded(
             child: Container(
-              height: 100,
+              height: 118,
               margin: EdgeInsets.only(left: i == 0 ? 0 : 12),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(16),
               ),
             ),
           ),

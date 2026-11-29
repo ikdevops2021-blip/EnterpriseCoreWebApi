@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_breakpoints.dart';
 
 /// ============================================================================
 /// DQMS ENTERPRISE DECORATION & LAYOUT TOKENS
@@ -25,6 +26,56 @@ class AppSpacing {
   static const double denseRowHeight = 36.0;
   static const double compactButtonHeight = 32.0;
   static const double formFieldHeight = 34.0;
+
+  // Pre-baked Insets for 8pt Grid Consistency
+  static const EdgeInsets insetAllXs = EdgeInsets.all(xs);
+  static const EdgeInsets insetAllSm = EdgeInsets.all(sm);
+  static const EdgeInsets insetAllMd = EdgeInsets.all(md);
+  static const EdgeInsets insetAllLg = EdgeInsets.all(lg);
+  static const EdgeInsets insetAllXl = EdgeInsets.all(xl);
+  static const EdgeInsets insetHorizontalMd = EdgeInsets.symmetric(horizontal: md);
+  static const EdgeInsets insetHorizontalLg = EdgeInsets.symmetric(horizontal: lg);
+  static const EdgeInsets insetVerticalSm = EdgeInsets.symmetric(vertical: sm);
+  static const EdgeInsets insetVerticalMd = EdgeInsets.symmetric(vertical: md);
+
+  /// Fluid Responsive Page Padding (Adapts gracefully across mobile, tablet, desktop, ultrawide)
+  static EdgeInsets responsivePagePadding(BuildContext context) {
+    if (AppBreakpoints.isUltraWide(context)) {
+      return const EdgeInsets.symmetric(horizontal: 32.0, vertical: 24.0);
+    } else if (AppBreakpoints.isWideDesktop(context)) {
+      return const EdgeInsets.symmetric(horizontal: 28.0, vertical: 22.0);
+    } else if (AppBreakpoints.isDesktop(context)) {
+      return const EdgeInsets.symmetric(horizontal: 20.0, vertical: 18.0);
+    } else if (AppBreakpoints.isTablet(context)) {
+      return const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0);
+    } else {
+      return const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12.0);
+    }
+  }
+
+  /// Responsive Card Padding
+  static EdgeInsets responsiveCardPadding(BuildContext context) {
+    if (AppBreakpoints.isDesktop(context)) {
+      return const EdgeInsets.all(18.0);
+    } else if (AppBreakpoints.isTablet(context)) {
+      return const EdgeInsets.all(14.0);
+    } else {
+      return const EdgeInsets.all(12.0);
+    }
+  }
+
+  /// Responsive Layout Gutter
+  static double responsiveGutter(BuildContext context) {
+    if (AppBreakpoints.isWideDesktop(context)) {
+      return 24.0;
+    } else if (AppBreakpoints.isDesktop(context)) {
+      return 18.0;
+    } else if (AppBreakpoints.isTablet(context)) {
+      return 14.0;
+    } else {
+      return 10.0;
+    }
+  }
 }
 
 /// Border Radius Tokens (Consistent, subtle rounded corners — no giant rounded cards)
@@ -261,6 +312,30 @@ class AppDecorations {
               ),
             ]
           : AppShadows.subtle,
+    );
+  }
+
+  /// Modern Enterprise Card with Specular Micro-Bevel and Depth
+  static BoxDecoration modernCard({
+    Color? fillColor,
+    Color? borderColor,
+    double borderRadius = AppRadius.md,
+    bool isElevated = false,
+    bool hasHover = false,
+  }) {
+    final border = Border.all(
+      color: borderColor ??
+          (hasHover
+              ? AppColors.brandPrimary.withValues(alpha: 0.5)
+              : AppColors.borderSubtle.withValues(alpha: 0.9)),
+      width: 1.0,
+    );
+
+    return BoxDecoration(
+      color: fillColor ?? (hasHover ? AppColors.bgSurfaceHover : AppColors.bgSurface),
+      borderRadius: BorderRadius.circular(borderRadius),
+      border: border,
+      boxShadow: isElevated || hasHover ? AppShadows.floating3d : AppShadows.depth3dRaised,
     );
   }
 }

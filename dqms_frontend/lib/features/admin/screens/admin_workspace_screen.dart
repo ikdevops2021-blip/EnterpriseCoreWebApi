@@ -113,9 +113,11 @@ class _AdminWorkspaceScreenState extends ConsumerState<AdminWorkspaceScreen> {
         color: AppColors.bgHeader,
         border: Border(bottom: BorderSide(color: AppColors.borderSubtle, width: 1)),
       ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Desktop Sidebar Collapse / Expand Toggle
@@ -526,6 +528,7 @@ class _AdminWorkspaceScreenState extends ConsumerState<AdminWorkspaceScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

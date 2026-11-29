@@ -399,7 +399,7 @@ class _AreasZonesViewState extends ConsumerState<AreasZonesView> {
                                     SizedBox(width: 100, child: Text('AREA CODE', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700, fontFamily: 'monospace'))),
                                     Expanded(flex: 3, child: Text('AREA NAME & DEPARTMENT', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
                                     Expanded(flex: 3, child: Text('DESCRIPTION / LOCATION', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
-                                    SizedBox(width: 110, child: Text('SLA TARGET', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
+                                    SizedBox(width: 150, child: Text('SLA TARGET', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
                                     SizedBox(width: 90, child: Text('STATUS', style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
                                     SizedBox(width: 50, child: Text('ACTION', textAlign: TextAlign.right, style: TextStyle(color: AppColors.textSubtle, fontSize: 11, fontWeight: FontWeight.w700))),
                                   ],
@@ -478,20 +478,23 @@ class _AreasZonesViewState extends ConsumerState<AreasZonesView> {
                                               ),
                                             ),
                                             SizedBox(
-                                              width: 145,
+                                              width: 150,
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   const Icon(Icons.timer_outlined, size: 14, color: AppColors.statusActive),
                                                   const SizedBox(width: 4),
-                                                  Text(
-                                                    '${area.targetSlaMins}m avg',
-                                                    style: const TextStyle(color: AppColors.statusActive, fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'monospace'),
+                                                  Flexible(
+                                                    child: Text(
+                                                      '${area.targetSlaMins}m avg',
+                                                      style: const TextStyle(color: AppColors.statusActive, fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'monospace'),
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
-                                                  const SizedBox(width: 8),
+                                                  const SizedBox(width: 6),
                                                   SparklineMiniGraph(
                                                     values: [10, 14, 12, 16, 13, 15, area.targetSlaMins.toDouble()],
-                                                    width: 38,
+                                                    width: 32,
                                                     height: 16,
                                                     lineColor: area.isActive ? AppColors.mintEmerald : AppColors.amberWarning,
                                                   ),
