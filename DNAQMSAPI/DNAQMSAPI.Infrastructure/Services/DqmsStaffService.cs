@@ -22,13 +22,16 @@ namespace DNAQMSAPI.Infrastructure.Services
     {
         private readonly DNAQMSAPI.Application.Interfaces.IDapperDBFactory _dbFactory;
         private readonly IWebhookDispatcher? _webhookDispatcher;
+        private readonly IFeedbackService? _feedbackService;
 
         public DqmsStaffService(
             DNAQMSAPI.Application.Interfaces.IDapperDBFactory dbFactory,
-            IWebhookDispatcher? webhookDispatcher = null)
+            IWebhookDispatcher? webhookDispatcher = null,
+            IFeedbackService? feedbackService = null)
         {
             _dbFactory = dbFactory;
             _webhookDispatcher = webhookDispatcher;
+            _feedbackService = feedbackService;
         }
 
         public async Task<ApiResponse<object>> IssueTokenAsync(IssueTokenRequestDto dto, int userId)
@@ -55,6 +58,21 @@ namespace DNAQMSAPI.Infrastructure.Services
 
                 if (result != null && result.ErrNo == 0)
                 {
+                    if (!string.IsNullOrWhiteSpace(dto.CustomerEmail))
+                    {
+                        try
+                        {
+                            await _dbFactory.ExecuteAsync(
+                                "UPDATE TokenTransaction SET CustomerEmail = @Email WHERE Id = @Id",
+                                new { Email = dto.CustomerEmail.Trim(), Id = result.ID },
+                                commandType: CommandType.Text);
+                        }
+                        catch
+                        {
+                            // Best-effort email persistence; never block token issuance
+                        }
+                    }
+
                     _ = _webhookDispatcher?.EnqueueEventAsync("token.issued", dto.OrganizationId, dto.LocationId, new
                     {
                         tokenId = result.ID,
@@ -153,6 +171,18 @@ namespace DNAQMSAPI.Infrastructure.Services
                         reason = dto.Reason,
                         userId = userId
                     });
+
+                    if (dto.NewStatus == 18007 && _feedbackService != null)
+                    {
+                        try
+                        {
+                            await _feedbackService.RequestSurveyForCompletedTokenAsync(dto.TokenId, userId);
+                        }
+                        catch
+                        {
+                            // Non-blocking: feedback dispatch failure must never fail token completion
+                        }
+                    }
 
                     return ApiResponse<object>.Ok(new { tokenId = result.ID }, "Token status updated successfully");
                 }

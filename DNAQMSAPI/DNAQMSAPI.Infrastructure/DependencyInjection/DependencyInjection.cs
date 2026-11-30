@@ -79,6 +79,9 @@ public static class DependencyInjection
         services.AddScoped<ISignageService, SignageService>();
         services.AddScoped<IEmergencyBroadcastService, EmergencyBroadcastService>();
 
+        // --- DQMS CSAT / NPS Survey Feedback Engine ---
+        services.AddScoped<IFeedbackService, FeedbackService>();
+
         // --- DQMS Multi-Region Data Residency & GDPR Privacy Engine ---
         services.AddScoped<DNAQMSAPI.Application.Services.IDataPrivacyService, DNAQMSAPI.Infrastructure.Security.AesGcmDataPrivacyService>();
         services.AddHostedService<DNAQMSAPI.Infrastructure.BackgroundServices.DataRetentionPurgeWorker>();

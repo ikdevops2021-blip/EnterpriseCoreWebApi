@@ -29,7 +29,7 @@ public class EmailQueueProcessor : IEmailQueueProcessor
         {
             var fetchSql = @"
                 SELECT TOP 50 
-                    QueueId, CenterId, RecipientTo, RecipientCc, RecipientBcc, Subject, Body, IsHtml, RetryCount
+                    QueueId, OrganizationId, RecipientTo, RecipientCc, RecipientBcc, Subject, Body, IsHtml, RetryCount
                 FROM EmailQueue
                 WHERE Status = 0 AND IsDeleted = 0
                 ORDER BY Priority DESC, CreateDate ASC";
@@ -46,18 +46,18 @@ public class EmailQueueProcessor : IEmailQueueProcessor
 
                 if (email == null) continue;
 
-                var centerId = (int)email.CenterId;
+                var organizationId = (int)email.OrganizationId;
                 
                 var settingsSql = @"
                     SELECT SmtpHost, SmtpPort, SmtpUser, SmtpPass, SenderDescription, EnableSSL, BypassCertificateValidation
                     FROM EmailSettings
-                    WHERE CenterId = @CenterId AND Active = 1 AND IsDeleted = 0";
+                    WHERE OrganizationId = @OrganizationId AND Active = 1 AND IsDeleted = 0";
 
-                var settings = await _dbFactory.QuerySingleAsync<MailServerConfig>(settingsSql, new { CenterId = centerId }, commandType: CommandType.Text);
+                var settings = await _dbFactory.QuerySingleAsync<MailServerConfig>(settingsSql, new { OrganizationId = organizationId }, commandType: CommandType.Text);
 
                 if (settings == null)
                 {
-                    _logger.LogWarning($"No active email settings found for CenterId: {centerId}");
+                    _logger.LogWarning($"No active email settings found for OrganizationId: {organizationId}");
                     await UpdateQueueStatusAsync((Guid)email.QueueId, 2, "No active email settings found.");
                     continue;
                 }

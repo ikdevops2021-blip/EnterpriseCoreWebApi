@@ -30,6 +30,8 @@ import 'features/admin/widgets/webhook_management_view.dart';
 import 'features/admin/widgets/edge_nodes_view.dart';
 import 'features/admin/widgets/signage_campaigns_view.dart';
 import 'features/admin/widgets/data_residency_view.dart';
+import 'features/admin/widgets/feedback_review_view.dart';
+import 'features/feedback/screens/public_feedback_screen.dart';
 
 import 'features/customer/kiosk/screens/kiosk_screen.dart';
 import 'features/customer/mobile/screens/mobile_tracker_screen.dart';
@@ -155,6 +157,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/admin/data-residency',
             builder: (context, state) => const DataResidencyView(),
           ),
+          GoRoute(
+            path: '/admin/feedback',
+            builder: (context, state) => const FeedbackReviewView(),
+          ),
         ],
       ),
       GoRoute(
@@ -174,6 +180,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final identifier = state.pathParameters['identifier'] ?? '1';
           return PublicMobileTrackerScreen(identifier: identifier);
+        },
+      ),
+      GoRoute(
+        path: '/feedback/:surveyGuid',
+        builder: (context, state) {
+          final guid = state.pathParameters['surveyGuid'] ?? '';
+          return PublicFeedbackScreen(surveyGuid: guid);
         },
       ),
       GoRoute(

@@ -117,6 +117,7 @@ namespace AntiGravity.Enterprise.Shared.Core.Models.DQMS
         public int PriorityTier { get; set; } = 19001; // e_PriorityTier.Standard
         public string? CustomerName { get; set; }
         public string? CustomerPhone { get; set; }
+        public string? CustomerEmail { get; set; }
         public int StaffUserId { get; set; } = 1;
     }
 

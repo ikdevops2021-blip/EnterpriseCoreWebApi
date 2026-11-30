@@ -183,4 +183,5 @@ const List<NavigationMenuModel> _fallbackMenus = [
   NavigationMenuModel(id: 19, title: 'Edge Appliances & Sync',       iconName: 'hub_rounded',                  routePath: '/admin/edge-nodes',         sortOrder: 16, isActive: true),
   NavigationMenuModel(id: 20, title: 'Signage & Broadcast',          iconName: 'campaign_rounded',             routePath: '/admin/signage-campaigns',  sortOrder: 17, isActive: true, requiredPermission: 'ManageSignage'),
   NavigationMenuModel(id: 21, title: 'Data Residency & GDPR',        iconName: 'security_rounded',             routePath: '/admin/data-residency',     sortOrder: 18, isActive: true, requiredPermission: 'Privacy.Manage'),
+  NavigationMenuModel(id: 22, title: 'Feedback & CSAT',              iconName: 'feedback_rounded',             routePath: '/admin/feedback',           sortOrder: 19, isActive: true, requiredPermission: 'PERM_FEEDBACK_VIEW'),
 ];
